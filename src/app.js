@@ -12,4 +12,7 @@ app.use("/api/users", require("./modules/user/user.routes"));
 app.use("/api/storages", require("./modules/storage/storage.routes"));
 app.use("/api/items", require("./modules/item/item.routes"));
 
+// Error handling middleware
+app.use(require("./middlewares/error.middleware"));
+
 module.exports = app;
