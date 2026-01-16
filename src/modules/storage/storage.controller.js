@@ -20,3 +20,42 @@ exports.getStorages = async (req, res, next) => {
     next(error);
   }
 };
+
+exports.getStorageById = async (req, res, next) => {
+  try {
+    const storage = await service.getById(req.params.id);
+    if (!storage) {
+      return res.status(404).json({ message: "Storage not found" });
+    }
+    res.json(storage);
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.updateStorage = async (req, res, next) => {
+  try {
+    const storage = await service.update(req.params.id, req.body);
+    if (!storage) {
+      return res.status(404).json({ message: "Storage not found" });
+    }
+    res.json({
+      message: "Storage updated successfully",
+      data: storage,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.deleteStorage = async (req, res, next) => {
+  try {
+    const storage = await service.delete(req.params.id);
+    if (!storage) {
+      return res.status(404).json({ message: "Storage not found" });
+    }
+    res.json({ message: "Storage deleted successfully" });
+  } catch (error) {
+    next(error);
+  }
+};
