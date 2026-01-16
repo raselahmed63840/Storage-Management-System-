@@ -1,9 +1,3 @@
-const mongoose = require("mongoose");
-
-const userSchema = new mongoose.Schema({
-  name: String,
-  email: String,
-  role: String,
-});
-
-module.exports = mongoose.model("UserProfile", userSchema);
+// User model is defined in auth module
+// Import it from there to avoid duplication
+module.exports = require("../auth/auth.model");
